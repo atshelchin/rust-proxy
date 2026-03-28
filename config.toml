@@ -1,0 +1,18 @@
+# rust-proxy configuration
+# Proxy listens on this address
+listen = "127.0.0.1:8888"
+
+[allow]
+# Whitelisted domains (subdomains automatically allowed)
+domains = [
+    "gamma-api.polymarket.com",
+    "ws-subscriptions-clob.polymarket.com",
+    "data-api.polymarket.com",
+    "stream.binance.com",
+]
+
+# Whitelisted IPs (for direct IP connections)
+ips = [
+    # Add specific IPs if needed, e.g.:
+    # "52.84.123.45",
+]
