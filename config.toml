@@ -1,5 +1,4 @@
 # rust-proxy configuration
-# Proxy listens on this address
 listen = "127.0.0.1:8888"
 
 [allow]
@@ -11,8 +10,18 @@ domains = [
     "stream.binance.com",
 ]
 
-# Whitelisted IPs (for direct IP connections)
-ips = [
-    # Add specific IPs if needed, e.g.:
-    # "52.84.123.45",
+# Whitelisted IPs
+ips = []
+
+# Optional: upstream proxy for specific domains (e.g. behind GFW)
+[upstream]
+proxy = "socks5://127.0.0.1:1080"    # or "http://127.0.0.1:8080"
+
+# Only these domains go through the upstream proxy; rest connect direct
+domains = [
+    "gamma-api.polymarket.com",
+    "ws-subscriptions-clob.polymarket.com",
+    "data-api.polymarket.com",
 ]
+
+ips = []

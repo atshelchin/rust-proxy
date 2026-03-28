@@ -39,6 +39,15 @@ async fn main() {
         config.policy.allowed_domains.len(),
         config.policy.allowed_ips.len(),
     );
+    if let Some(ref upstream) = config.policy.upstream {
+        info!(
+            "upstream proxy: {:?} {}:{} ({} domains, {} IPs)",
+            upstream.proxy_type, upstream.host, upstream.port,
+            upstream.domains.len(), upstream.ips.len(),
+        );
+    } else {
+        info!("upstream proxy: none (all direct)");
+    }
 
     let listen_addr = config.listen.clone();
     let policy = Arc::new(config.policy);
